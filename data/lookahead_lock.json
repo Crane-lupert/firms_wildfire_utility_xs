@@ -1,0 +1,107 @@
+{
+  "project": "firms_wildfire_utility_xs",
+  "phase": 1,
+  "lock_purpose": "Pre-registration of cross-section L/S hypothesis sign-direction, decile cutoff, and horizon set BEFORE any statistical test is computed. P1-K5 invariant per CLAUDE.md s1.20 (C1/C1.1/V1/D8/J11/A4 cross-repo precedent). Post-hoc verifiable via `git log -p data/lookahead_lock.json`.",
+  "frozen_at_utc": "2026-05-23T08:45:00Z",
+  "frozen_by_commit": "<inserted by commit>",
+  "hypothesis": {
+    "fire_pixel_zscore_sign_direction": "high_zscore_short_low_zscore_long",
+    "rationale": "high pixel-zscore = anomalously elevated active-fire pixel activity in the IOU service territory = elevated ignition-liability risk = expect negative equity drift (SHORT). Low pixel-zscore = absence of fire-event signal vs the rolling baseline = expect either stable or positive equity drift (LONG). The L/S is constructed as L=bottom-decile, S=top-decile, with the L-S spread being the expected positive Sharpe.",
+    "decile_cutoff": {
+      "n_deciles": 10,
+      "long_decile": 1,
+      "short_decile": 10,
+      "long_short_spread": "decile_1_mean - decile_10_mean"
+    },
+    "forward_horizons_trading_days": [1, 5, 21, 63, 90],
+    "rebalance_frequency_days": 1
+  },
+  "universe_lock": {
+    "iou_tickers": ["PCG", "EIX", "SRE", "AEP", "NEE", "D", "SO", "XEL", "AEE", "DUK", "DTE", "PPL"],
+    "iou_count": 12,
+    "iou_tier_lock": {
+      "CA-major": ["PCG", "EIX", "SRE"],
+      "CA-other": [],
+      "non-CA-fire-exposed": ["AEP", "NEE", "D", "SO", "XEL", "DUK", "PPL"],
+      "non-CA-low": ["AEE", "DTE"]
+    },
+    "hedge_etf": "XLU",
+    "hedge_beta": 1.0,
+    "sample_period_start": "2015-01-01",
+    "sample_period_end": "2025-12-31"
+  },
+  "cell_construction_lock": {
+    "iou_tier_count": 4,
+    "season_tier_count": 3,
+    "season_tier_definition": {
+      "peak": "Jul-Aug-Sep-Oct (months 7,8,9,10)",
+      "shoulder": "Apr-May-Jun-Nov (months 4,5,6,11)",
+      "off": "Dec-Jan-Feb-Mar (months 12,1,2,3)"
+    },
+    "max_cells": 12,
+    "expected_non_empty_cells": 9,
+    "per_cell_n_min_floor": 15,
+    "effective_cells_min": 6
+  },
+  "statistical_tests_lock": {
+    "bonferroni_primary_mode": "BONF_12",
+    "bonferroni_primary_critical_t": 2.81,
+    "bonferroni_primary_pass_min": 3,
+    "bonferroni_relax_mode": "BONF_6",
+    "bonferroni_relax_critical_t": 2.64,
+    "bonferroni_relax_pass_min": 2,
+    "ic_metric": "Spearman_rank",
+    "ic_significance_test": "Welch_t_two_tailed",
+    "sub_period_split_lock": [
+      {"start": "2015-01-01", "end": "2017-09-29", "label": "pre_pge"},
+      {"start": "2017-09-30", "end": "2018-12-31", "label": "pge_catastrophic"},
+      {"start": "2019-01-01", "end": "2025-12-31", "label": "post_bankruptcy_recent"}
+    ],
+    "pge_loo_residual_full_ratio_floor": 0.50,
+    "pge_loo_abs_residual_floor_abandon": 0.30
+  },
+  "signal_construction_lock": {
+    "firms_confidence_threshold": 80,
+    "firms_confidence_filter": "MODIS_numeric_gte_80; VIIRS_categorical_eq_h",
+    "rolling_baseline_window_days": 252,
+    "rolling_baseline_min_periods": 60,
+    "zscore_transform": "log1p_poisson_friendly",
+    "winsorize_two_sided_percent": 0.01,
+    "dedup_default_rule": "per (firm_id, fire_date) unique tuple (F6 Lock A)"
+  },
+  "tradability_lock": {
+    "gate_l_calfire_perimeter_shift_sweep_days": [1, 2, 3, 4, 5, 6, 7],
+    "gate_l_sharpe_decay_ratio_floor": 0.50,
+    "gate_m_net_sharpe_binding_floor_xlu_hedged": 0.35,
+    "gate_m_net_sharpe_kill_floor": 0.20,
+    "gate_m_gross_alpha_over_cost_ratio_min": 2.0,
+    "annual_cost_bp_per_roundtrip": 6,
+    "walk_forward_5_fold_pass_min": 3,
+    "walk_forward_fold_boundaries": [
+      "2015-01-01..2017-12-31",
+      "2018-01-01..2018-12-31",
+      "2019-01-01..2020-12-31",
+      "2021-01-01..2022-12-31",
+      "2023-01-01..2025-12-31"
+    ]
+  },
+  "f6_locks_inherited": {
+    "lock_a_dedup_by_default": true,
+    "lock_b_unique_count_cross_check": true,
+    "lock_c_self_correction_discipline": true
+  },
+  "b2_locks_inherited": {
+    "lock_5_dedicated_phase15_gate_k": true,
+    "lock_6_inflated_n_trap_warning": true
+  },
+  "zero_llm_architecture_lock": {
+    "architecture": "A3+A4 critique direct response inheritance",
+    "llm_as_feature_critical_path": false,
+    "emergency_llm_cap_usd": 1.0,
+    "cumulative_spend_usd_at_lock": 0.0,
+    "webfetch_deny_endpoints": ["api.anthropic.com", "claude.ai", "console.anthropic.com"]
+  },
+  "post_hoc_verification": {
+    "instruction": "Run `git log --follow -p data/lookahead_lock.json` to verify that the commit creating this file precedes ALL commits introducing statistical results (cross-section CAR, cell-level t-stats, sub-period sign-direction, PG&E LOO ratios, Bonferroni mode upgrade/downgrade, Gate L/M results, walk-forward CV results). Any post-hoc tampering breaks P1-K5 invariant and triggers immediate frozen-two-layer per CLAUDE.md s1.20."
+  }
+}
