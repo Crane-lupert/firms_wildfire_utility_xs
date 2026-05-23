@@ -1,0 +1,86 @@
+# LAYER A LOCKED — firms_wildfire_utility_xs (Y3)
+
+**Status**: LAYER A LOCKED — Climate Utility pod 1st instance LOCKED
+**Date**: {{lock_date_utc}}
+**Architecture**: Zero-LLM (A3+A4 critique direct response inheritance)
+**Cumulative LLM spend**: ${{cumulative_llm_spend}} (default $0 expected)
+
+## 1. Outcome
+
+All 13+ statistical gates passed:
+
+| Gate | Threshold | Result | Pass |
+|---|---|---|---|
+| P0-K1 per-IOU n ≥ 20 | n=20 floor 2015-2025 | min={{min_per_iou_n}} (PPL) | ✅ |
+| P0-K3 / P1-K6 PG&E LOO residual IC | abs ≥ 0.30 + ratio ≥ 0.50 | abs={{pge_loo_abs}}, ratio={{pge_loo_ratio}} | ✅ |
+| P0-K4 / P2-K3 Gate L shift sweep 1→7 | shift_7/shift_1 ≥ 0.50 | ratio={{gate_l_ratio}} at h={{gate_l_horizon}} | ✅ |
+| P1-K1 Bonferroni cell t-test | {{n_passing}} ≥ {{pass_min}} (mode={{bonf_mode}}) | passing cells: {{n_passing}} | ✅ |
+| P1-K2 F-test across IOU-tiers | p < 0.05 at ≥ 1 horizon | min_p={{f_test_min_p}} at h={{f_test_horizon}} | ✅ |
+| P1-K5 Day 5 lookahead lock invariance | sign-direction unchanged + git_hash verifiable | lock commit={{lookahead_lock_hash}} | ✅ |
+| Phase 1.5 Gate K (B2 Lock 5) sign reversal | no horizon shows + and - across sub-periods | no reversal detected | ✅ |
+| Phase 1.5 Gate K (B2 Lock 6) inflated-n trap | no horizon is pooled-significant + sub-period-insignificant | no trap detected | ✅ |
+| P2-K1 net Sharpe binding | ≥ 0.35 (XLU-hedged) | net Sharpe={{net_sharpe_best}} at h={{best_horizon}} | ✅ |
+| P2-K2 Gate K Phase 2 sub-period sign stability | sign unified | unified +/- | ✅ |
+| P2-K4 Gate M cost regime | gross_alpha / annual_cost ≥ 2.0 | ratio={{gate_m_ratio}} | ✅ |
+| P2-K6 Walk-forward 5-fold CV | ≥ 3 of 5 fold-positive | {{wf_pass_count}}/5 | ✅ |
+| Zero-LLM architecture invariance | $0 cumulative + WebFetch deny intact | ${{cumulative_llm_spend}} | ✅ |
+| F6 Lock A dedup-by-default | per (firm_id, fire_date) unique | enforced | ✅ |
+| Lock invariance verification | git log -p data/lookahead_lock.json shows pre-results commit | hash={{lookahead_lock_hash}} | ✅ |
+
+## 2. Key statistics
+
+- **Tagged HC80 pixels**: {{tagged_panel_rows}}
+- **(IOU, day) tuples**: {{iou_day_tuples}}
+- **Effective Bonferroni cells**: {{effective_cells}}
+- **Best-horizon net Sharpe (XLU-hedged, 6bp roundtrip cost)**: {{net_sharpe_best}}
+- **Best-horizon annual cost**: {{annual_cost_best}} bp
+- **Best-horizon gross_alpha/cost ratio**: {{gate_m_ratio}}
+- **Walk-forward 5-fold positive Sharpe**: {{wf_pass_count}}/5
+- **Gate L shift_7/shift_1 ratio**: {{gate_l_ratio}}
+
+## 3. Paper artifacts
+
+- [docs/paper_v1.md](docs/paper_v1.md) — paper v1 draft (~{{paper_lines}} lines, ADIA Lab Climate RFP fit institutional incentive)
+- [docs/reproducibility_README.md](docs/reproducibility_README.md) — setup + Phase 0/1/2 reproduce instructions
+
+## 4. Cross-repo precedent inheritance
+
+- **A4 zero-LLM**: 2nd portfolio instance, climate-utility-domain-distinct
+- **D8 sector-ETF hedge architecture**: XLU 1×β utility class variant
+- **B2 Lock 5/6 sub-period framework**: directly transferred
+- **F1-1 n_min=15 sample-thin relax**: applied (though full overlay margins large enough to not actually exercise the relax)
+- **C1/V1/J11 Day 5 lookahead lock invariant**: enforced via .gitignore fix at bootstrap
+- **S3 Gate N v2 thin-event-study waiver**: deferred (cells ≥ 12 ⇒ full forward OOS gate applied)
+- **F6 Lock A/B/C dedup + cross-check + self-correction**: enforced
+
+## 5. Pod status
+
+- **Climate Utility pod**: 1st instance LOCKED (NEW pod established 2026-05-23 with Y3)
+- **Climate/ESG pod 1st LOCKED 공석 fill**: ✅ achieved (epa_enforcement_llm frozen leaves Climate/ESG empty; Y3 LAYER A LOCKED fills)
+- **17th portfolio pod**: established + populated
+
+## 6. Next-step gate (governance review at meta-harness)
+
+1. STOP — NO gh push from this repo directly (CLAUDE.md §9 governance fence)
+2. User meta-harness 복귀 → governance review → external launch (gh public push + SSRN submission + **ADIA Lab Climate RFP submission**) decided with user explicit approval
+3. Self-correction discipline (F6 Lock C): repo README status badge flip + paper §X new section + paper front page status flip + meta-harness audit cross-reference
+
+## 7. Lookahead lock invariance proof
+
+```bash
+git log -p data/lookahead_lock.json
+# Verify: data/lookahead_lock.json commit is PRIOR to all commits containing
+#   cross-section CAR results, cell-level t-stats, PG&E LOO ratios, sub-period
+#   sign-direction outputs, Gate L/M results, walk-forward CV results.
+# Commit hash of lookahead lock: {{lookahead_lock_hash}}
+```
+
+## 8. Reproducibility checklist
+
+- [ ] `uv sync` installs all deps
+- [ ] `.env` contains FIRMS_MAP_KEY (free signup at https://firms.modaps.eosdis.nasa.gov/api/map_key/)
+- [ ] `scripts/run_phase1_step11_overlay.py --start-year 2015 --end-year 2025` runs ~3-6h, populates `data/firms_archive/`
+- [ ] `scripts/run_phase1_pipeline.py` runs <30 min, writes `data/cache/phase1/*`
+- [ ] `scripts/run_phase2_tradability.py` runs <10 min, writes `data/cache/phase2/*`
+- [ ] All 62 unit tests pass (`uv run pytest tests/ -v`)
+- [ ] git log shows lookahead lock commit BEFORE any results commit

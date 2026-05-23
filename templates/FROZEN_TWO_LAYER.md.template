@@ -1,0 +1,84 @@
+# FROZEN_TWO_LAYER — firms_wildfire_utility_xs (Y3)
+
+**Status**: FROZEN_TWO_LAYER — Layer A mechanism PASS but Layer D tradability FAIL (or other gate failure)
+**Date**: {{freeze_date_utc}}
+**Architecture**: Zero-LLM (A3+A4 critique direct response inheritance)
+**Cumulative LLM spend**: ${{cumulative_llm_spend}}
+
+## 1. Outcome summary
+
+**Failing gate(s)**:
+- {{failing_gates_list}}
+
+**Passing gates** (mechanism-only support, not tradability):
+- {{passing_gates_list}}
+
+## 2. Mechanism findings (Layer A — PASS)
+
+[Fill if Layer A passed but Layer D failed]
+
+- Tagged HC80 pixels: {{tagged_panel_rows}}
+- (IOU, day) tuples: {{iou_day_tuples}}
+- Effective Bonferroni cells: {{effective_cells}}
+- Passing cells: {{n_passing_cells}} of {{effective_cells}} (mode={{bonf_mode}})
+- F-test across IOU-tier: min p={{f_test_min_p}} at h={{f_test_horizon}}
+- PG&E LOO residual IC at best horizon: {{pge_loo_abs}}, ratio={{pge_loo_ratio}}
+- Phase 1.5 Gate K: {{phase15_decision}}
+
+## 3. Tradability findings (Layer D — FAIL)
+
+[Fill if Layer D failed]
+
+- Best-horizon net Sharpe (XLU-hedged, 6bp roundtrip): {{net_sharpe_best}} vs floor 0.35
+- Gate L shift_7/shift_1 ratio: {{gate_l_ratio}} vs floor 0.50
+- Gate M gross/cost ratio: {{gate_m_ratio}} vs floor 2.0
+- Walk-forward 5-fold positive: {{wf_pass_count}} of 5 vs floor 3
+
+## 4. Decision
+
+Per CLAUDE.md s5: **frozen-two-layer** outcome.
+
+- Mechanism support DOES NOT translate to tradable alpha at the cost / borrow regime tested
+- Common explanations:
+  - Cost-sensitivity: 6bp roundtrip eats into Sharpe at high-turnover horizons
+  - Liquidity-constrained universe (only 12 IOU; effective decile = 1 firm)
+  - Cross-section thin events: peak season concentrates signal but off-season noise drags overall Sharpe
+  - PG&E LOO ratio < 0.50: single-firm dominance reduces residual tradability
+
+## 5. Frozen-two-layer artifacts
+
+- **NO paper rewrite** (per feedback_frozen_two_layer_minimal_extraction)
+- `reports/postmortems/frozen_two_layer_extraction_{{date}}.md` — minimal markdown extraction with passing-gate evidence + failing-gate diagnostic
+- `audits/2026-05-XX-Y3-phase2-frozen-close.md` — final closing audit
+
+## 6. 9th portfolio frozen-two-layer instance
+
+Y3 becomes the **{{frozen_two_layer_count}}th** portfolio frozen-two-layer instance. Tracking ledger update at meta-harness `audits/2026-05-XX-frozen-two-layer-ledger-update.md`.
+
+## 7. Lookahead lock invariance (still verified)
+
+Even though frozen, the lookahead lock proves the methodology was pre-registered. Failing to find tradable alpha is a HONEST negative result, not a failed attempt at p-hacking.
+
+```bash
+git log -p data/lookahead_lock.json
+# Commit hash: {{lookahead_lock_hash}}
+```
+
+## 8. Cross-repo lessons preserved
+
+- **Zero-LLM architecture (A3+A4) intact**: $0 cumulative, no LLM-as-feature failures
+- **D8 sector-ETF hedge architecture**: confirmed engineered correctly; Sharpe attribution shows hedge subtracted XLU exposure cleanly
+- **F6 dedup-by-default Lock A**: enforced (per (firm_id, fire_date) unique tuple); cell-level tuples shown not inflated by pixel-level duplication
+- **B2 Lock 5/6 sub-period**: {{b2_lock_decision}}
+
+## 9. Pod status
+
+- Climate Utility pod: 1st instance FROZEN (not LOCKED)
+- Climate/ESG pod 1st LOCKED 공석: NOT FILLED — remains open for future climate-domain candidates
+- Lessons preserved for future Climate/ESG attempts
+
+## 10. Next steps (governance review at meta-harness)
+
+1. STOP — NO further development in this repo
+2. User meta-harness 복귀 → governance review → minimal post-mortem extraction
+3. NO gh public push (frozen-two-layer artifacts stay private; only LAYER A LOCKED outcomes publish)
