@@ -1,0 +1,47 @@
+{
+  "project": "firms_wildfire_utility_xs",
+  "pod": "Climate Utility (Y3 1st instance, Climate/ESG pod fill candidate)",
+  "phase": 0,
+  "day": 1,
+  "status": "in_progress",
+  "started_at": "2026-05-23T16:10:58Z",
+  "lt1_declared_at": "2026-05-23T16:15:00Z",
+  "lt1_max_duration_h": 168,
+  "lt2_heartbeat_interval_h": 3,
+  "zero_llm_architecture": true,
+  "llm_cumulative_spend_usd": 0.0,
+  "llm_cap_usd": 1.0,
+  "iou_universe_size": 12,
+  "iou_universe": ["PCG", "EIX", "SRE", "AEP", "NEE", "D", "SO", "XEL", "AEE", "DUK", "DTE", "PPL"],
+  "hedge_etf": "XLU",
+  "sample_period": "2015-01-01..2025-12-31",
+  "firms_sensors": ["MODIS_NRT", "MODIS_SP", "VIIRS_SNPP_NRT", "VIIRS_SNPP_SP", "VIIRS_NOAA20_NRT", "VIIRS_NOAA20_SP"],
+  "firms_confidence_threshold_primary": 80,
+  "firms_confidence_threshold_relax": 90,
+  "endpoints_verified": {
+    "nasa_firms_nrt": "200 OK (757 events / 5d USA bbox verify 2026-05-23)",
+    "nasa_firms_sp_archive": "200 OK (1045 events / 3d CA bbox 2018-11-08 Camp Fire verify 2026-05-23)",
+    "ferc_hifld": "200 OK",
+    "eia_861": "200 OK via GET + browser UA (Akamai blocks HEAD/default-UA)",
+    "yfinance_12_iou_xlu": "2765 rows x 65 cols (13 tickers 2015-2025)",
+    "calfire_data_api": "200 OK (incidents.fire.ca.gov/umbraco/api/IncidentApi/List; www.fire.ca.gov 403)",
+    "nifc": "200 OK"
+  },
+  "governance": {
+    "gh_deny": true,
+    "webfetch_zero_llm_deny": ["api.anthropic.com", "claude.ai", "console.anthropic.com"],
+    "env_has_openrouter_key": false,
+    "env_has_github_token": false
+  },
+  "phase0_day1_gates_pending": {
+    "P0_K1_per_iou_firms_pixel_n_min_20": "pending",
+    "P0_K3_pge_loo_residual_ic_min_0_30": "pending",
+    "P0_K4_calfire_gate_l_shift_sweep_pilot": "pending",
+    "P0_K5_universe_min_8_firms": "pending (yfinance 12/12 OK so likely PASS)",
+    "P0_K6_ferc_hifld_schema": "pending",
+    "P0_K10_zero_llm_violation_check": "PASS (no LLM call default)"
+  },
+  "lookahead_lock_planned_day": 5,
+  "lookahead_lock_path": "data/lookahead_lock.json",
+  "lookahead_lock_p1_k5_invariant": "git-tracked (.gitignore removed line 17 at commit ce19193)"
+}
