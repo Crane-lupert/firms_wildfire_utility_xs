@@ -11,10 +11,9 @@ dist/
 secrets/
 data/cache/
 data/raw/
-data/firms_raw/
-data/ferc_territory/
+data/firms_archive/
+data/ferc_shapefile/
 data/manifest_openrouter_spend.jsonl
-data/lookahead_lock.json
 audits/cache/
 .vscode/
 .idea/
