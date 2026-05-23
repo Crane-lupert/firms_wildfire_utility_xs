@@ -159,8 +159,13 @@ def run_full_overlay(
             continue
         try:
             result = fetch_area_csv(source, bbox=USA_BBOX, day_range=days, start_date=start_date)
-        except FirmsApiError:
+        except (FirmsApiError, MemoryError, ValueError, Exception) as exc:
+            # OOM/parser failures observed on very high-activity peak-season chunks.
+            # Persist an empty-marker so resume does not retry the same broken chunk.
             progress.chunks_failed += 1
+            pd.DataFrame(
+                columns=["latitude", "longitude", "acq_date", "confidence", "ticker", "subsidiary_name"]
+            ).to_parquet(out_path, index=False)
             time.sleep(sleep_between * 2)
             continue
         if result.df.empty:
