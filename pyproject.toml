@@ -1,0 +1,47 @@
+[project]
+name = "firms_wildfire_utility_xs"
+version = "0.1.0"
+description = "NASA FIRMS (MODIS+VIIRS, 3-hour lag, confidence>=80% filter) free real-time active-fire detection + FERC utility service territory shapefile (HIFLD + EIA-861) GIS overlay -> fire-ignition-pixel-count-in-IOU-territory z-score -> 8-12 IOU equity cross-section L/S decile drift T+1~T+90 PEAD analogue + XLU utility ETF hedge. Climate Utility pod 1st instance (Y3, ZERO-LLM A3+A4 inheritance, Climate/ESG pod fill, ADIA Lab Climate RFP fit, PG&E LOO + Gate L CalFire perimeter 1->7 critical)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "statsmodels>=0.14",
+    "requests>=2.31",
+    "duckdb>=0.10",
+    "pyarrow>=15",
+    "python-dotenv>=1.0",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "scikit-learn>=1.4",
+    "yfinance>=0.2",
+    "geopandas>=0.14",
+    "shapely>=2.0",
+    "rasterio>=1.3",
+    "fiona>=1.9",
+    "pyproj>=3.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=4.1", "ruff>=0.4"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/firms_wildfire_utility_xs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]
