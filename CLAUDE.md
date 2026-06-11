@@ -1,4 +1,6 @@
 # firms_wildfire_utility_xs (Y3)
+> **Token efficiency** (meta-harness 2026-05-25 v2): `<internal>/meta-harness/templates/token-efficiency-policy.md` 의 전 §부 (§1-§9) 준수. 핵심: research·설계·결정 토의 컨텍스트는 collaboration-value 보존 (auto-verbose — risk/trade-off/대안 surface 의무) / 단순 lookup·status·code-only 만 caveman terse / Agent `model` 명시 의무 (research synthesis=opus, mechanical=sonnet 또는 haiku) / Bash anti-pattern (tail/head/grep/cat/ls/echo) 금지 / MEMORY index 1줄 권장 / Reference > restate / TodoWrite for plan / No-redup tool calls / shared_utils first. 도입 audit `audits/2026-05-24-token-efficiency-codification.md` (+ Amendment §7 2026-05-25 공동 연구자 lock).
+
 
 NASA FIRMS (MODIS+VIIRS) confidence≥80% active-fire pixel × FERC HIFLD utility service territory (EIA-861 join) GIS overlay → "fire-ignition-pixel-count-in-IOU-territory" z-score → cross-section: 12 IOU (PCG/EIX/SRE/AEP/NEE/D/SO/XEL/AEE/DUK/DTE/PPL) post-detection equity drift T+1~T+90 PEAD-analogue L/S + XLU systemic utility hedge. **ZERO-LLM architecture** (A3+A4 critique direct response inheritance — vendor model deprecation / re-training drift / API retire fragility 회피). Pure structured geospatial (rasterio + geopandas + shapely). Pod: Climate Utility (NEW — 17번째 portfolio pod 1st instance + Climate/ESG pod 1st LOCKED 공석 fill 시도, epa_enforcement_llm frozen regulatory text + F2 REIT frozen + S1/S3 sloos sector-level 와 distinct). Bonferroni-12 (or 6 sample-thin relax). F6 escape 6/6 명시. F1-1 sample-thin acknowledged Day 1 (universe ~12 IOU, n_min relax 20→15). ADIA Lab climate RFP fit institutional incentive.
 
@@ -103,23 +105,23 @@ Y3 안에서는 **status file + draft artifacts 까지만** 작성. **GitHub pub
 
 ## 7. 참고 audit
 
-- launch design + Change Manifest §0: `D:/vscode/meta-harness/audits/2026-05-23-launch-Y3-design.md`
-- reference validation: `D:/vscode/meta-harness/audits/2026-05-23-Y3-reference-validation.md`
-- prior-art strict 5-stage applied: `D:/vscode/meta-harness/audits/2026-05-23-Y3-prior-art-strict-5-stage.md`
-- settings.json template: `D:/vscode/meta-harness/audits/2026-05-23-Y3-settings.json.template.md`
-- bootstrap instructions: `D:/vscode/meta-harness/audits/2026-05-23-Y3-cp-bootstrap-instructions.md`
-- overnight start prompt: `D:/vscode/meta-harness/audits/2026-05-23-Y3-overnight-start-prompt.md`
-- **D8 LAYER A LOCKED (sector-ETF hedge architecture 답습, XLU variant)**: `D:/vscode/passive_active_flow_disagreement_llm/LAYER_A_LOCKED.md`
-- **A4 ZERO-LLM precedent (A3 critique direct response, Y3 inheritance)**: `D:/vscode/meta-harness/audits/2026-05-22-A4-*.md`
-- B2 launch (Lock 5/6 source): `D:/vscode/meta-harness/audits/2026-05-17-launch-B2-subsidiary-credit-spillover-llm.md`
-- F6 downgrade audit (Lock A/B/C inheritance): `D:/vscode/meta-harness/audits/2026-05-17-F6-layer-a-downgrade-propagation.md`
-- F1 lessons: `D:/vscode/meta-harness/audits/2026-04-27-fda-adcomm-frozen-postmortem.md`
-- S1 / S3 thin-event-study Gate N v2 class precedent: `D:/vscode/meta-harness/audits/2026-05-05-S1-*` + `2026-05-06-S3-*`
-- C1 Day 5 lookahead lock: `D:/vscode/meta-harness/audits/2026-05-05-C1-cot-producer-cross-section-frozen-two-layer-close.md`
-- Gate K/L/M (informed_flow inheritance): `D:/vscode/meta-harness/audits/2026-05-04-informed-flow-crypto-perp-retraction.md`
-- epa USAGE 5-step lesson (lift to NASA FIRMS API): `D:/vscode/meta-harness/audits/2026-05-11-epa-enforcement-llm-mechanical-kill-postmortem.md`
-- A3 critique (zero-LLM origin): `D:/vscode/meta-harness/audits/2026-05-19-fresh-candidate-inventory-J1-J12.md` Track A append
-- J11 launch design (sub-period split precedent): `D:/vscode/meta-harness/audits/2026-05-22-launch-J11-design.md`
+- launch design + Change Manifest §0: `<internal>/meta-harness/audits/2026-05-23-launch-Y3-design.md`
+- reference validation: `<internal>/meta-harness/audits/2026-05-23-Y3-reference-validation.md`
+- prior-art strict 5-stage applied: `<internal>/meta-harness/audits/2026-05-23-Y3-prior-art-strict-5-stage.md`
+- settings.json template: `<internal>/meta-harness/audits/2026-05-23-Y3-settings.json.template.md`
+- bootstrap instructions: `<internal>/meta-harness/audits/2026-05-23-Y3-cp-bootstrap-instructions.md`
+- overnight start prompt: `<internal>/meta-harness/audits/2026-05-23-Y3-overnight-start-prompt.md`
+- **D8 LAYER A LOCKED (sector-ETF hedge architecture 답습, XLU variant)**: `<internal>/<private-D8>/LAYER_A_LOCKED.md`
+- **A4 ZERO-LLM precedent (A3 critique direct response, Y3 inheritance)**: `<internal>/meta-harness/audits/2026-05-22-A4-*.md`
+- B2 launch (Lock 5/6 source): `<internal>/meta-harness/audits/2026-05-17-launch-B2-subsidiary-credit-spillover-llm.md`
+- F6 downgrade audit (Lock A/B/C inheritance): `<internal>/meta-harness/audits/2026-05-17-F6-layer-a-downgrade-propagation.md`
+- F1 lessons: `<internal>/meta-harness/audits/2026-04-27-fda-adcomm-frozen-postmortem.md`
+- S1 / S3 thin-event-study Gate N v2 class precedent: `<internal>/meta-harness/audits/2026-05-05-S1-*` + `2026-05-06-S3-*`
+- C1 Day 5 lookahead lock: `<internal>/meta-harness/audits/2026-05-05-C1-cot-producer-cross-section-frozen-two-layer-close.md`
+- Gate K/L/M (informed_flow inheritance): `<internal>/meta-harness/audits/2026-05-04-informed-flow-crypto-perp-retraction.md`
+- epa USAGE 5-step lesson (lift to NASA FIRMS API): `<internal>/meta-harness/audits/2026-05-11-epa-enforcement-llm-mechanical-kill-postmortem.md`
+- A3 critique (zero-LLM origin): `<internal>/meta-harness/audits/2026-05-19-fresh-candidate-inventory-J1-J12.md` Track A append
+- J11 launch design (sub-period split precedent): `<internal>/meta-harness/audits/2026-05-22-launch-J11-design.md`
 - NASA FIRMS: https://firms.modaps.eosdis.nasa.gov/
 - FERC HIFLD: https://hifld-geoplatform.opendata.arcgis.com/
 - EIA-861: https://www.eia.gov/electricity/data/eia861/

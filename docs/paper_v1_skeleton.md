@@ -180,12 +180,12 @@ PCG accounts for {{pge_share}}% of total tagged HC80 pixels (driven by Californi
 
 ## Appendix B — Cross-repo precedent
 - A4 (cds_equity_bondflow_iv): zero-LLM precedent
-- D8 (passive_active_flow_disagreement_llm): sector-ETF hedge architecture
+- D8 (<private-D8>): sector-ETF hedge architecture
 - B2 (subsidiary_credit_spillover_llm): sub-period split + inflated-n trap
 - F1-1 (fda_adcomm_llm): sample-thin n_min relax 20→15
 - C1 / V1 / J11: Day 5 lookahead lock invariant
-- S3 (sloos_sector_cross_section): Gate N v2 thin-event-study waiver
+- S3 (<private-S1>): Gate N v2 thin-event-study waiver
 - F6 (clinicaltrials_amendment_llm): downgrade discipline locks
 
 ## Appendix C — Lock numbers (CLAUDE.md s8)
-[Full registry of 40 lock numbers — see CLAUDE.md s8 / launch design audit `D:/vscode/meta-harness/audits/2026-05-23-launch-Y3-design.md`]
+[Full registry of 40 lock numbers — see CLAUDE.md s8 / launch design audit `<internal>/meta-harness/audits/2026-05-23-launch-Y3-design.md`]

@@ -43,5 +43,5 @@ Governance (§4.7):
 
 **Citation correction**: 사용자 brief 의 Wagner-Liu 2024 인용 uncorroborated (sub-agent #1 못 찾음). DROP. Replace with Brookings 2023 physical risk regional + Brattle 2025 Wildfire Financial Risks for Utilities (whitepaper) + Smoke-stocks 2025 Fin Letters (smoke ≠ ignition, complementary).
 
-Reference: D:/vscode/meta-harness/audits/2026-05-23-Y3-*
+Reference: <internal>/meta-harness/audits/2026-05-23-Y3-*
 See CLAUDE.md.

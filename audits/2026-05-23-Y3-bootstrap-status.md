@@ -31,7 +31,7 @@
 
 ### BLOCKER 1 — FIRMS_MAP_KEY empty (CRITICAL)
 
-`d:/vscode/firms_wildfire_utility_xs/.env` line 3:
+`<internal>/firms_wildfire_utility_xs/.env` line 3:
 ```
 FIRMS_MAP_KEY=
 ```
@@ -42,7 +42,7 @@ Without this key, **Phase 0 Day 1 Step 0.1 (NASA FIRMS API free verify)** cannot
 
 ### BLOCKER 2 — .gitignore conflicts with CLAUDE.md §1.20 lookahead lock invariant
 
-`d:/vscode/firms_wildfire_utility_xs/.gitignore` line 17:
+`<internal>/firms_wildfire_utility_xs/.gitignore` line 17:
 ```
 data/lookahead_lock.json
 ```

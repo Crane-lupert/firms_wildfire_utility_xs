@@ -184,7 +184,7 @@ Per launch design Day 2:
 ## 9. Cross-repo reference inheritance (for paper §X — methodology)
 
 - **A4 (cds_equity_bondflow_iv)** zero-LLM precedent — direct response to A3 critique (vendor model deprecation / re-training drift fragility) inherited as Y3's defining novelty (CLAUDE.md s0)
-- **D8 (passive_active_flow_disagreement_llm)** sector-ETF hedge architecture answered with XLU variant (utility-class, not equity-ETF)
+- **D8 (<private-D8>)** sector-ETF hedge architecture answered with XLU variant (utility-class, not equity-ETF)
 - **B2 Lock 5/6** sub-period analysis precedent (3-split + inflated-n trap warning) directly transferred
 - **F1-1 sample-thin n_min relax** path (20 → 15) directly transferred
 - **F6 Lock A/B/C** dedup-by-default + cross-check + self-correction discipline directly transferred
